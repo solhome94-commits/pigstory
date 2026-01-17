@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아기돼지 삼형제</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1 class="logo">🐷 아기돼지 삼형제</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">홈</a></li>
+                <li><a href="story.html">이야기 읽기</a></li>
+                <li><a href="characters.html">친구들 소개</a></li>
+                <li><a href="game.html">퀴즈 게임</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>아기돼지 삼형제의 이야기 속으로 <br>모험을 떠나봐요! 🚀</h2>
+            <p>이야기 지도와 척척박사 챗봇이 여러분을 기다리고 있어요.</p>
+        </section>
+
+        <!-- Dashboard Section: Graph & Chatbot -->
+        <section class="dashboard-container">
+            <!-- Graph Card -->
+            <div class="dashboard-card">
+                <h3>🗺️ 이야기 지도</h3>
+                <div id="mynetwork"></div>
+                <p style="font-size:0.9rem; color:#666; margin-top:10px;">
+                    * 점을 드래그하면 움직여요! <span
+                        style="display:inline-block; width:10px; height:10px; background:#ffb7b2; border-radius:50%; margin-left:5px;"></span>돼지
+                    가족
+                </p>
+            </div>
+
+            <!-- Chatbot Card -->
+            <div class="dashboard-card">
+                <h3>🤖 척척박사 챗봇</h3>
+                <div class="chat-window" id="chat-window">
+                    <div class="message bot">
+                        안녕! 나는 이야기 척척박사야.<br>
+                        궁금한 게 있으면 물어봐 줄래? <br><br>
+                        예: <b>"교훈이 뭐야?", "누가 나와?", "왜 벽돌집이 튼튼해?"</b>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chat-input" placeholder="질문을 입력하세요..." autocomplete="off">
+                    <button id="chat-send">전송</button>
+                </div>
+            </div>
+        </section>
+
+        <h3 class="menu-section-title">더 재미있는 활동도 해볼까요? 👇</h3>
+
+        <!-- Bottom Menu Grid -->
+        <section class="menu-grid">
+            <div class="menu-card" onclick="location.href='story.html'">
+                <h3>📚 이야기 읽기</h3>
+                <p>아기돼지 삼형제의 모험을 읽어보아요.</p>
+            </div>
+            <div class="menu-card" onclick="location.href='characters.html'">
+                <h3>🐽 친구들 소개</h3>
+                <p>누가누가 나오는지 알아볼까요?</p>
+            </div>
+            <div class="menu-card" onclick="location.href='game.html'">
+                <h3>🎮 퀴즈 게임</h3>
+                <p>이야기를 잘 읽었는지 확인해보아요!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 초등학생을 위한 아기돼지 삼형제 웹사이트</p>
+    </footer>
+
+    <!-- Main Logic Script (Graph + Chatbot) -->
+    <script src="main.js"></script>
+</body>
+
+</html>

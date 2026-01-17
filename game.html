@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아기돼지 삼형제 - 퀴즈 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1 class="logo">🐷 아기돼지 삼형제</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">홈</a></li>
+                <li><a href="story.html">이야기 읽기</a></li>
+                <li><a href="characters.html">친구들 소개</a></li>
+                <li><a href="game.html" class="active">퀴즈 게임</a></li>
+                <li><a href="rdf_graph.html">이야기 지도</a></li>
+                <li><a href="chatbot.html">챗봇 🤖</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 style="font-size: 2.5rem; color: var(--secondary-color);">이야기 퀴즈 게임 🎮</h2>
+        <p style="margin-bottom: 2rem;">이야기를 잘 읽었는지 확인해볼까요?</p>
+
+        <div class="game-container">
+            <div id="question" class="quiz-question">문제 로딩 중...</div>
+            <div id="options" class="options"></div>
+            <div id="result"></div>
+            <button id="next-btn" class="cta-button"
+                style="display:none; margin: 20px auto; font-size: 1rem; padding: 10px 20px;"
+                onclick="nextQuestion()">다음 문제 ▶</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 초등학생을 위한 아기돼지 삼형제 웹사이트</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

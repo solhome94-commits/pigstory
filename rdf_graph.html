@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아기돼지 삼형제 - 이야기 지도와 챗봇</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1 class="logo">🐷 아기돼지 삼형제</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">홈</a></li>
+                <li><a href="story.html">이야기 읽기</a></li>
+                <li><a href="characters.html">친구들 소개</a></li>
+                <li><a href="game.html">퀴즈 게임</a></li>
+                <li><a href="rdf_graph.html" class="active">이야기 지도</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 style="font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 10px;">이야기 지도 & 척척박사 챗봇</h2>
+        <p style="margin-bottom: 3rem;">이야기의 연결 고리를 탐험하고, 궁금한 건 바로 물어보세요!</p>
+
+        <!-- Dashboard Section: Graph & Chatbot (Reused layout) -->
+        <section class="dashboard-container">
+            <!-- Graph Card -->
+            <div class="dashboard-card">
+                <h3>🗺️ 이야기 지도</h3>
+                <div id="mynetwork"></div>
+                <p style="font-size:0.9rem; color:#666; margin-top:10px;">
+                    * <b>편집 모드</b>: 메뉴를 눌러 새로운 캐릭터나 관계를 추가할 수 있어요!
+                </p>
+            </div>
+
+            <!-- Chatbot Card -->
+            <div class="dashboard-card">
+                <h3>🤖 척척박사 챗봇</h3>
+                <div class="chat-window" id="chat-window">
+                    <div class="message bot">
+                        안녕! 나는 이야기 척척박사야.<br>
+                        지도를 보면서 궁금한 게 있으면 물어봐! 🧐
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chat-input" placeholder="질문을 입력하세요..." autocomplete="off">
+                    <button id="chat-send">전송</button>
+                </div>
+            </div>
+        </section>
+
+        <div style="margin-top:20px;">
+            <a href="index.html" class="cta-button" style="font-size:1rem; padding:10px 20px;">🏠 홈으로 돌아가기</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 초등학생을 위한 아기돼지 삼형제 웹사이트</p>
+    </footer>
+
+    <!-- Reuse logic -->
+    <script src="main.js"></script>
+</body>
+
+</html>

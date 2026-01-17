@@ -1,0 +1,473 @@
+@prefix dc:    <http://purl.org/dc/elements/1.1/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex:    <http://example.org/resource/> .
+@prefix lit:   <http://example.org/literature/> .
+@prefix rel:   <http://example.org/relationship/> .
+@prefix event: <http://example.org/event/> .
+@prefix theme: <http://example.org/theme/> .
+
+############################
+# (가벼운 스키마 성격 리소스)
+############################
+lit:StoryGraph a rdfs:Class .
+lit:StoryArc   a rdfs:Class .
+lit:Chatbot    a rdfs:Class .
+lit:Intent     a rdfs:Class .
+lit:Answer     a rdfs:Class .
+lit:UIAsset    a rdfs:Class .
+
+rel:nextEvent      a lit:Relationship .
+rel:previousEvent  a lit:Relationship .
+lit:hasStoryGraph  a lit:Relationship .
+lit:firstEvent     a lit:Relationship .
+lit:lastEvent      a lit:Relationship .
+lit:mainConflict   a lit:Relationship .
+lit:climaxEvent    a lit:Relationship .
+lit:resolutionEvent a lit:Relationship .
+
+lit:hasStoryArc     a lit:Relationship .
+lit:hasIntent       a lit:Relationship .
+lit:hasAnswer       a lit:Relationship .
+lit:triggerKeyword  a lit:Relationship .
+lit:answerText      a lit:Relationship .
+lit:refersToTheme   a lit:Relationship .
+lit:refersToEvent   a lit:Relationship .
+lit:refersToCharacter a lit:Relationship .
+lit:uiHtml          a lit:Relationship .
+lit:uiTitle         a lit:Relationship .
+
+############################
+# 작품 정보
+############################
+ex:ThreeLittlePigs
+    a lit:Folktale ;
+    dc:title "아기돼지 삼형제" ;
+    dc:creator "전래동화" ;
+    dc:language "ko" ;
+    dc:description "엄마돼지의 조언으로 독립한 세 마리 아기돼지가 늑대의 공격을 겪으며 성실함과 지혜의 중요성을 깨닫는 이야기." ;
+    lit:hasCharacter ex:MotherPig , ex:Pig1 , ex:Pig2 , ex:Pig3 , ex:Wolf ;
+    lit:theme theme:HardWork , theme:Planning , theme:Cleverness .
+
+############################
+# 등장인물
+############################
+ex:MotherPig
+    a lit:FictionalCharacter ;
+    foaf:name "엄마 돼지" ;
+    lit:personality "현명함, 책임감" ;
+    rel:parentOf ex:Pig1 , ex:Pig2 , ex:Pig3 .
+
+ex:Pig1
+    a lit:FictionalCharacter ;
+    foaf:name "첫째 돼지" ;
+    lit:personality "게으름" ;
+    rel:sibling ex:Pig2 , ex:Pig3 .
+
+ex:Pig2
+    a lit:FictionalCharacter ;
+    foaf:name "둘째 돼지" ;
+    lit:personality "조금 게으름" ;
+    rel:sibling ex:Pig1 , ex:Pig3 .
+
+ex:Pig3
+    a lit:FictionalCharacter ;
+    foaf:name "셋째 돼지" ;
+    lit:personality "성실, 계획적, 지혜로움" ;
+    rel:sibling ex:Pig1 , ex:Pig2 .
+
+ex:Wolf
+    a lit:FictionalCharacter ;
+    foaf:name "늑대" ;
+    lit:personality "교활함, 집요함" ;
+    rel:antagonistOf ex:Pig1 , ex:Pig2 , ex:Pig3 ;
+    lit:motivation "배고픔과 돼지를 잡아먹으려는 욕심" .
+
+############################
+# 이야기 이벤트(확장)
+############################
+event:MotherAdvice
+    a lit:Event ;
+    dc:title "엄마 돼지의 조언" ;
+    lit:actor ex:MotherPig ;
+    lit:recipient ex:Pig1 , ex:Pig2 , ex:Pig3 ;
+    dc:description "엄마 돼지는 아기돼지들에게 밖으로 나가 각자 집을 짓고 성실하게 살아가라고 말한다." .
+
+event:BuildHousePig1
+    a lit:Event ;
+    dc:title "첫째 돼지 집짓기" ;
+    lit:actor ex:Pig1 ;
+    dc:description "첫째 돼지는 일을 빨리 끝내기 위해 짚으로 집을 짓는다." .
+
+event:BuildHousePig2
+    a lit:Event ;
+    dc:title "둘째 돼지 집짓기" ;
+    lit:actor ex:Pig2 ;
+    dc:description "둘째 돼지는 나무로 집을 짓지만 충분히 튼튼하게 만들지는 않는다." .
+
+event:BuildHousePig3
+    a lit:Event ;
+    dc:title "셋째 돼지 집짓기" ;
+    lit:actor ex:Pig3 ;
+    dc:description "셋째 돼지는 시간을 들여 벽돌로 매우 튼튼한 집을 짓는다." .
+
+event:WolfAttackPig1
+    a lit:Event ;
+    dc:title "첫째 돼지 공격" ;
+    lit:actor ex:Wolf ;
+    lit:target ex:Pig1 ;
+    dc:description "늑대는 숨을 세게 불어 짚집을 무너뜨리려 하고, 결국 첫째 돼지의 집이 무너진다." .
+
+event:WolfAttackPig2
+    a lit:Event ;
+    dc:title "둘째 돼지 공격" ;
+    lit:actor ex:Wolf ;
+    lit:target ex:Pig2 ;
+    dc:description "늑대는 나무집도 힘껏 불어 무너뜨리고 둘째 돼지를 위협한다." .
+
+event:WolfAttackPig3
+    a lit:Event ;
+    dc:title "셋째 돼지 공격" ;
+    lit:actor ex:Wolf ;
+    lit:target ex:Pig3 ;
+    dc:description "늑대는 벽돌집을 불어보지만 무너지지 않아 계속 집요하게 공격한다." .
+
+event:Pig3Defense
+    a lit:Event ;
+    dc:title "셋째 돼지의 방어" ;
+    lit:actor ex:Pig3 ;
+    dc:description "셋째 돼지는 튼튼한 벽돌집과 지혜로운 판단으로 늑대의 공격을 막고 형제들을 안전하게 보호한다." .
+
+event:HappyEnding
+    a lit:Event ;
+    dc:title "행복한 결말" ;
+    lit:actor ex:Pig1 , ex:Pig2 , ex:Pig3 ;
+    dc:description "세 마리 돼지는 셋째 돼지의 집에서 함께 안전하고 행복하게 살아간다." .
+
+############################
+# 교훈 / 주제
+############################
+theme:HardWork
+    a lit:Theme ;
+    dc:title "근면함" ;
+    dc:description "성실하게 노력한 결과가 위험으로부터 자신을 지켜준다." .
+
+theme:Planning
+    a lit:Theme ;
+    dc:title "계획의 중요성" ;
+    dc:description "미리 준비하고 계획하면 어려운 상황을 줄이고 해결할 수 있다." .
+
+theme:Cleverness
+    a lit:Theme ;
+    dc:title "지혜와 기지" ;
+    dc:description "지혜로운 판단은 힘보다 강한 해결책이 될 수 있다." .
+
+############################
+# 스토리 그래프(이야기 흐름)
+############################
+ex:ThreeLittlePigs
+    lit:hasStoryGraph ex:StoryGraph1 ;
+    lit:firstEvent event:MotherAdvice ;
+    lit:lastEvent event:HappyEnding ;
+    lit:mainConflict "늑대의 공격을 피하고 안전한 집을 지키는 갈등" ;
+    lit:climaxEvent event:WolfAttackPig3 ;
+    lit:resolutionEvent event:Pig3Defense .
+
+ex:StoryGraph1
+    a lit:StoryGraph ;
+    dc:title "아기돼지 삼형제 이야기 흐름" ;
+    dc:description "시작-전개-위기-절정-해결-결말로 이어지는 사건의 순서(스토리 그래프)." ;
+    lit:hasEvent
+        event:MotherAdvice ,
+        event:BuildHousePig1 , event:BuildHousePig2 , event:BuildHousePig3 ,
+        event:WolfAttackPig1 , event:WolfAttackPig2 , event:WolfAttackPig3 ,
+        event:Pig3Defense ,
+        event:HappyEnding .
+
+event:MotherAdvice   rel:nextEvent event:BuildHousePig1 .
+event:BuildHousePig1 rel:nextEvent event:BuildHousePig2 .
+event:BuildHousePig2 rel:nextEvent event:BuildHousePig3 .
+event:BuildHousePig3 rel:nextEvent event:WolfAttackPig1 .
+event:WolfAttackPig1 rel:nextEvent event:WolfAttackPig2 .
+event:WolfAttackPig2 rel:nextEvent event:WolfAttackPig3 .
+event:WolfAttackPig3 rel:nextEvent event:Pig3Defense .
+event:Pig3Defense    rel:nextEvent event:HappyEnding .
+
+event:BuildHousePig1 rel:previousEvent event:MotherAdvice .
+event:BuildHousePig2 rel:previousEvent event:BuildHousePig1 .
+event:BuildHousePig3 rel:previousEvent event:BuildHousePig2 .
+event:WolfAttackPig1 rel:previousEvent event:BuildHousePig3 .
+event:WolfAttackPig2 rel:previousEvent event:WolfAttackPig1 .
+event:WolfAttackPig3 rel:previousEvent event:WolfAttackPig2 .
+event:Pig3Defense    rel:previousEvent event:WolfAttackPig3 .
+event:HappyEnding    rel:previousEvent event:Pig3Defense .
+
+############################
+# 스토리 아크(6단계 구조)
+############################
+ex:ThreeLittlePigs
+    lit:hasStoryArc ex:StoryArc_Start ,
+                    ex:StoryArc_Development ,
+                    ex:StoryArc_Conflict ,
+                    ex:StoryArc_Climax ,
+                    ex:StoryArc_Resolution ,
+                    ex:StoryArc_Ending .
+
+ex:StoryArc_Start
+    a lit:StoryArc ;
+    dc:title "시작" ;
+    dc:description "엄마돼지가 아기돼지들에게 집을 짓고 독립하라고 조언한다." ;
+    lit:includesEvent event:MotherAdvice .
+
+ex:StoryArc_Development
+    a lit:StoryArc ;
+    dc:title "전개" ;
+    dc:description "세 마리 돼지가 각자 다른 재료로 집을 짓는다." ;
+    lit:includesEvent event:BuildHousePig1 , event:BuildHousePig2 , event:BuildHousePig3 .
+
+ex:StoryArc_Conflict
+    a lit:StoryArc ;
+    dc:title "위기" ;
+    dc:description "늑대가 첫째와 둘째 집을 무너뜨리며 위험이 커진다." ;
+    lit:includesEvent event:WolfAttackPig1 , event:WolfAttackPig2 .
+
+ex:StoryArc_Climax
+    a lit:StoryArc ;
+    dc:title "절정" ;
+    dc:description "늑대가 셋째의 벽돌집까지 쫓아와 공격한다." ;
+    lit:includesEvent event:WolfAttackPig3 .
+
+ex:StoryArc_Resolution
+    a lit:StoryArc ;
+    dc:title "해결" ;
+    dc:description "셋째 돼지가 튼튼한 집과 지혜로 늑대의 공격을 막아낸다." ;
+    lit:includesEvent event:Pig3Defense .
+
+ex:StoryArc_Ending
+    a lit:StoryArc ;
+    dc:title "결말" ;
+    dc:description "세 마리 돼지가 셋째 집에서 안전하고 행복하게 산다." ;
+    lit:includesEvent event:HappyEnding .
+
+############################
+# 수업용 챗봇(의도/키워드/답변 템플릿)
+############################
+ex:PigsChatbot
+    a lit:Chatbot ;
+    dc:title "아기돼지 삼형제 수업 챗봇" ;
+    dc:description "초등학생 질문(교훈, 등장인물, 결말, 셋째 돼지가 이긴 이유 등)에 답하는 규칙 기반 챗봇." ;
+    lit:hasIntent
+        ex:Intent_WhyPig3Wins ,
+        ex:Intent_Lesson ,
+        ex:Intent_Characters ,
+        ex:Intent_Ending ,
+        ex:Intent_WolfReason .
+
+# 1) 셋째 돼지만 늑대를 이긴 이유
+ex:Intent_WhyPig3Wins
+    a lit:Intent ;
+    dc:title "셋째 돼지만 늑대를 이긴 이유" ;
+    lit:triggerKeyword "셋째" , "왜" , "이긴" , "이유" , "벽돌" , "튼튼" ;
+    lit:hasAnswer ex:Answer_WhyPig3Wins .
+
+ex:Answer_WhyPig3Wins
+    a lit:Answer ;
+    lit:answerText "셋째 돼지는 시간을 들여 벽돌로 튼튼한 집을 지었고, 공격을 예측하며 침착하게 대응했기 때문에 늑대의 공격을 막을 수 있었어. 성실함과 계획, 그리고 지혜가 함께 있었기 때문이야." ;
+    lit:refersToCharacter ex:Pig3 ;
+    lit:refersToEvent event:BuildHousePig3 , event:WolfAttackPig3 , event:Pig3Defense ;
+    lit:refersToTheme theme:HardWork , theme:Planning , theme:Cleverness .
+
+# 2) 교훈
+ex:Intent_Lesson
+    a lit:Intent ;
+    dc:title "이야기의 교훈" ;
+    lit:triggerKeyword "교훈" , "배울" , "얻는" , "주제" ;
+    lit:hasAnswer ex:Answer_Lesson .
+
+ex:Answer_Lesson
+    a lit:Answer ;
+    lit:answerText "이 이야기의 교훈은 성실하게 준비하고 계획하면 위험을 줄일 수 있다는 거야. 또 어려움이 와도 지혜롭게 방법을 찾으면 문제를 해결할 수 있어." ;
+    lit:refersToTheme theme:HardWork , theme:Planning , theme:Cleverness .
+
+# 3) 등장인물
+ex:Intent_Characters
+    a lit:Intent ;
+    dc:title "등장인물 소개" ;
+    lit:triggerKeyword "등장인물" , "누가" , "인물" , "캐릭터" ;
+    lit:hasAnswer ex:Answer_Characters .
+
+ex:Answer_Characters
+    a lit:Answer ;
+    lit:answerText "등장인물은 엄마 돼지, 첫째 돼지, 둘째 돼지, 셋째 돼지, 그리고 늑대야. 세 돼지는 형제이고, 늑대는 돼지들을 노리는 적대자야." ;
+    lit:refersToCharacter ex:MotherPig , ex:Pig1 , ex:Pig2 , ex:Pig3 , ex:Wolf .
+
+# 4) 결말
+ex:Intent_Ending
+    a lit:Intent ;
+    dc:title "결말" ;
+    lit:triggerKeyword "결말" , "마지막" , "어떻게 끝" , "끝" ;
+    lit:hasAnswer ex:Answer_Ending .
+
+ex:Answer_Ending
+    a lit:Answer ;
+    lit:answerText "마지막에는 세 마리 돼지가 셋째 돼지의 벽돌집에서 함께 안전하고 행복하게 살아가게 돼." ;
+    lit:refersToEvent event:HappyEnding ;
+    lit:refersToCharacter ex:Pig1 , ex:Pig2 , ex:Pig3 .
+
+# 5) 늑대가 공격한 이유
+ex:Intent_WolfReason
+    a lit:Intent ;
+    dc:title "늑대가 공격한 이유" ;
+    lit:triggerKeyword "늑대" , "왜" , "공격" , "이유" , "배고" , "먹" ;
+    lit:hasAnswer ex:Answer_WolfReason .
+
+ex:Answer_WolfReason
+    a lit:Answer ;
+    lit:answerText "늑대는 배가 고프고 돼지들을 잡아먹고 싶어서 집을 공격했어. 그래서 약한 집부터 무너뜨리려고 한 거야." ;
+    lit:refersToCharacter ex:Wolf ;
+    lit:refersToEvent event:WolfAttackPig1 , event:WolfAttackPig2 , event:WolfAttackPig3 .
+
+############################
+# 챗봇 UI(질의 창/대답 창) - RDF 안에 HTML로 포함
+############################
+ex:PigsChatbotUI
+    a lit:UIAsset ;
+    lit:uiTitle "아기돼지 삼형제 질문 챗봇(수업용)" ;
+    dc:description "이 TTL에 포함된 챗봇 의도/답변을 바탕으로, 학생이 질문을 입력하면 키워드로 답을 찾아 보여주는 간단 챗봇 UI." ;
+    lit:uiHtml """
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>아기돼지 삼형제 수업 챗봇</title>
+  <style>
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif;margin:0;background:#f6f7fb;color:#111}
+    .wrap{max-width:860px;margin:0 auto;padding:18px}
+    .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    h1{margin:0 0 8px;font-size:22px}
+    .hint{margin:0 0 12px;color:#444;line-height:1.5}
+    .row{display:flex;gap:10px;align-items:center}
+    input{flex:1;border:1px solid #d8dbe6;border-radius:12px;padding:12px 12px;font-size:16px}
+    button{border:0;border-radius:12px;padding:12px 14px;font-size:16px;cursor:pointer;background:#2f6fff;color:#fff}
+    button:active{transform:translateY(1px)}
+    .chat{margin-top:14px}
+    .bubble{padding:12px;border-radius:14px;margin:10px 0;line-height:1.6}
+    .q{background:#eef3ff}
+    .a{background:#f1fff0}
+    .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#eee;margin-left:6px;color:#444}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>아기돼지 삼형제 질문 챗봇</h1>
+      <p class="hint">
+        예시 질문: <b>셋째 돼지만 늑대를 이긴 이유</b>, <b>교훈이 뭐야</b>, <b>등장인물 알려줘</b>, <b>결말이 뭐야</b>, <b>늑대가 왜 공격했어</b>
+      </p>
+
+      <div class="row">
+        <input id="q" placeholder="질문을 입력하세요" />
+        <button id="ask">질문하기</button>
+      </div>
+
+      <div class="chat" id="chat"></div>
+    </div>
+  </div>
+
+<script>
+/*
+  수업용 간단 규칙 챗봇:
+  - 이 TTL에 있는 Intent/Answer를 그대로 JS 지식으로 넣어둔 형태(키워드 매칭)
+  - 더 발전시키려면: TTL을 파싱해서 자동으로 intents/answers를 읽어오도록 확장 가능
+*/
+
+const KB = [
+  {
+    id: "WhyPig3Wins",
+    title: "셋째 돼지만 늑대를 이긴 이유",
+    keywords: ["셋째","왜","이긴","이유","벽돌","튼튼","계획","성실","지혜"],
+    answer: "셋째 돼지는 시간을 들여 벽돌로 튼튼한 집을 지었고, 공격을 예측하며 침착하게 대응했기 때문에 늑대의 공격을 막을 수 있었어. 성실함과 계획, 그리고 지혜가 함께 있었기 때문이야."
+  },
+  {
+    id: "Lesson",
+    title: "교훈",
+    keywords: ["교훈","주제","배울","얻는","가르침"],
+    answer: "이 이야기의 교훈은 성실하게 준비하고 계획하면 위험을 줄일 수 있다는 거야. 또 어려움이 와도 지혜롭게 방법을 찾으면 문제를 해결할 수 있어."
+  },
+  {
+    id: "Characters",
+    title: "등장인물",
+    keywords: ["등장인물","누가","인물","캐릭터"],
+    answer: "등장인물은 엄마 돼지, 첫째 돼지, 둘째 돼지, 셋째 돼지, 그리고 늑대야. 세 돼지는 형제이고, 늑대는 돼지들을 노리는 적대자야."
+  },
+  {
+    id: "Ending",
+    title: "결말",
+    keywords: ["결말","마지막","끝","어떻게 끝","마무리"],
+    answer: "마지막에는 세 마리 돼지가 셋째 돼지의 벽돌집에서 함께 안전하고 행복하게 살아가게 돼."
+  },
+  {
+    id: "WolfReason",
+    title: "늑대가 공격한 이유",
+    keywords: ["늑대","왜","공격","이유","배고","먹","잡아먹"],
+    answer: "늑대는 배가 고프고 돼지들을 잡아먹고 싶어서 집을 공격했어. 그래서 약한 집부터 무너뜨리려고 한 거야."
+  }
+];
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("q");
+const btn = document.getElementById("ask");
+
+function addBubble(text, cls, tag){
+  const div = document.createElement("div");
+  div.className = "bubble " + cls;
+  div.innerHTML = tag ? `${text} <span class="tag">${tag}</span>` : text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function scoreMatch(q, intent){
+  const s = q.replace(/\s+/g,"");
+  let score = 0;
+  for(const k of intent.keywords){
+    if(s.includes(k.replace(/\s+/g,""))) score += 1;
+  }
+  return score;
+}
+
+function answer(q){
+  const query = q.trim();
+  if(!query){
+    return {text:"질문을 한 문장으로 써줘도 좋아. 예: 교훈이 뭐야", tag:"도움"};
+  }
+  let best = null;
+  let bestScore = 0;
+  for(const it of KB){
+    const sc = scoreMatch(query, it);
+    if(sc > bestScore){
+      bestScore = sc;
+      best = it;
+    }
+  }
+  if(!best || bestScore === 0){
+    return {text:"그 질문은 아직 준비가 덜 됐어. 대신 '교훈', '등장인물', '결말', '셋째가 이긴 이유', '늑대가 공격한 이유'처럼 물어볼래?", tag:"안내"};
+  }
+  return {text:best.answer, tag:best.title};
+}
+
+btn.addEventListener("click", ()=>{
+  const q = input.value;
+  addBubble("Q: " + q, "q");
+  const a = answer(q);
+  addBubble("A: " + a.text, "a", a.tag);
+  input.value = "";
+  input.focus();
+});
+input.addEventListener("keydown", (e)=>{
+  if(e.key === "Enter") btn.click();
+});
+</script>
+</body>
+</html>
+""" .

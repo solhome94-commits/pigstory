@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아기돼지 삼형제 - 친구들 소개</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .character-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .character-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .character-name {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .character-desc {
+            color: #555;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 class="logo">🐷 아기돼지 삼형제</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">홈</a></li>
+                <li><a href="story.html">이야기 읽기</a></li>
+                <li><a href="characters.html" class="active">친구들 소개</a></li>
+                <li><a href="game.html">퀴즈 게임</a></li>
+                <li><a href="rdf_graph.html">이야기 지도</a></li>
+                <li><a href="chatbot.html">챗봇 🤖</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 style="font-size: 2.5rem; color: var(--secondary-color);">누가 누가 나올까?</h2>
+
+        <div class="character-grid">
+            <div class="character-card">
+                <span class="character-emoji">👩‍🌾</span>
+                <div class="character-name">엄마 돼지</div>
+                <div class="character-desc">"얘들아, 이제 너희만의 집을 짓고 살 때가 되었단다."<br>현명하고 책임감이 강해요.</div>
+            </div>
+
+            <div class="character-card">
+                <span class="character-emoji">🐷</span>
+                <div class="character-name">첫째 돼지</div>
+                <div class="character-desc">"귀찮아, 대충 짓자!"<br>게으른 성격이라 <b>짚</b>으로 집을 지었어요.</div>
+            </div>
+
+            <div class="character-card">
+                <span class="character-emoji">🐽</span>
+                <div class="character-name">둘째 돼지</div>
+                <div class="character-desc">"적당히 만들면 되겠지?"<br>조금 게을러서 <b>나무</b>로 집을 지었어요.</div>
+            </div>
+
+            <div class="character-card">
+                <span class="character-emoji">👷</span>
+                <div class="character-name">셋째 돼지</div>
+                <div class="character-desc">"튼튼한 집을 지어야 해!"<br>성실하고 똑똑해서 <b>벽돌</b>로 집을 지었어요.</div>
+            </div>
+
+            <div class="character-card">
+                <span class="character-emoji">🐺</span>
+                <div class="character-name">늑대</div>
+                <div class="character-desc">"어흐흥! 다 날려버리겠다!"<br>배고픈 늑대는 아기돼지들을 호시탐탐 노려요.</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 초등학생을 위한 아기돼지 삼형제 웹사이트</p>
+    </footer>
+</body>
+
+</html>

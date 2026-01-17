@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아기돼지 삼형제 - 챗봇</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .chat-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 2px solid var(--secondary-color);
+        }
+
+        .chat-header {
+            background-color: var(--secondary-color);
+            padding: 1rem;
+            color: white;
+            text-align: center;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            background-color: #f6f7fb;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            position: relative;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .message.bot {
+            background-color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            border: 1px solid #e1e1e1;
+        }
+
+        .message.user {
+            background-color: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-family: var(--font-main);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .chat-input-area button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--font-main);
+            font-size: 1.1rem;
+            transition: background 0.2s;
+        }
+
+        .chat-input-area button:hover {
+            background-color: #3cbdb4;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .tag-container {
+            margin-top: 5px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #eee;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 class="logo">🐷 아기돼지 삼형제</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">홈</a></li>
+                <li><a href="story.html">이야기 읽기</a></li>
+                <li><a href="characters.html">친구들 소개</a></li>
+                <li><a href="game.html">퀴즈 게임</a></li>
+                <li><a href="rdf_graph.html">이야기 지도</a></li>
+                <li><a href="chatbot.html" class="active">챗봇 🤖</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 style="font-size: 2.5rem; color: var(--secondary-color);">궁금한 건 물어봐! 🤖</h2>
+        <p>아기돼지 삼형제에 대해 궁금한 점이 있나요?</p>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <h3>📖 이야기 척척박사님</h3>
+            </div>
+            <div class="chat-messages" id="chat">
+                <div class="message bot">
+                    안녕! 나는 이야기 척척박사야.<br>
+                    궁금한 게 있으면 물어봐 줄래?<br><br>
+                    예: <b>"교훈이 뭐야?", "셋째가 이긴 이유", "등장인물", "결말"</b>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="질문을 입력하세요..." autocomplete="off">
+                <button id="sendBtn">전송</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 초등학생을 위한 아기돼지 삼형제 웹사이트</p>
+    </footer>
+
+    <script>
+        const KB = [
+            {
+                id: "WhyPig3Wins",
+                title: "셋째 돼지만 늑대를 이긴 이유",
+                keywords: ["셋째", "왜", "이긴", "이유", "벽돌", "튼튼", "계획", "성실", "지혜"],
+                answer: "셋째 돼지는 시간을 들여 벽돌로 튼튼한 집을 지었고, 공격을 예측하며 침착하게 대응했기 때문에 늑대의 공격을 막을 수 있었어. 성실함과 계획, 그리고 지혜가 함께 있었기 때문이야."
+            },
+            {
+                id: "Lesson",
+                title: "교훈",
+                keywords: ["교훈", "주제", "배울", "얻는", "가르침"],
+                answer: "이 이야기의 교훈은 성실하게 준비하고 계획하면 위험을 줄일 수 있다는 거야. 또 어려움이 와도 지혜롭게 방법을 찾으면 문제를 해결할 수 있어."
+            },
+            {
+                id: "Characters",
+                title: "등장인물",
+                keywords: ["등장인물", "누가", "인물", "캐릭터", "나오는"],
+                answer: "등장인물은 엄마 돼지, 첫째 돼지, 둘째 돼지, 셋째 돼지, 그리고 늑대야. 세 돼지는 형제이고, 늑대는 돼지들을 노리는 적대자야."
+            },
+            {
+                id: "Ending",
+                title: "결말",
+                keywords: ["결말", "마지막", "끝", "어떻게 끝", "마무리"],
+                answer: "마지막에는 세 마리 돼지가 셋째 돼지의 벽돌집에서 함께 안전하고 행복하게 살아가게 돼."
+            },
+            {
+                id: "WolfReason",
+                title: "늑대가 공격한 이유",
+                keywords: ["늑대", "왜", "공격", "이유", "배고", "먹", "잡아먹"],
+                answer: "늑대는 배가 고프고 돼지들을 잡아먹고 싶어서 집을 공격했어. 그래서 약한 집부터 무너뜨리려고 한 거야."
+            }
+        ];
+
+        const chatBox = document.getElementById("chat");
+        const userInput = document.getElementById("userInput");
+        const sendBtn = document.getElementById("sendBtn");
+
+        function addMessage(text, type, tagTitle) {
+            const div = document.createElement("div");
+            div.className = "message " + type;
+
+            if (tagTitle) {
+                div.innerHTML = `${text} <div class="tag-container"><span class="tag">#${tagTitle}</span></div>`;
+            } else {
+                div.innerHTML = text;
+            }
+
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function getAnswer(query) {
+            const s = query.replace(/\s+/g, ""); // 공백 제거 후 비교
+            let bestMatch = null;
+            let maxScore = 0;
+
+            KB.forEach(item => {
+                let score = 0;
+                item.keywords.forEach(k => {
+                    if (s.includes(k)) score++;
+                });
+
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestMatch = item;
+                }
+            });
+
+            if (bestMatch && maxScore > 0) {
+                return { text: bestMatch.answer, tag: bestMatch.title };
+            } else {
+                return {
+                    text: "음, 그건 잘 모르겠어. 😅<br>대신 <b>'교훈', '등장인물', '결말'</b> 같은 걸 물어봐 줄래?",
+                    tag: "알 수 없음"
+                };
+            }
+        }
+
+        function handleSend() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            addMessage(text, "user");
+            userInput.value = "";
+
+            setTimeout(() => {
+                const answer = getAnswer(text);
+                addMessage(answer.text, "bot", answer.tag);
+            }, 500); // 0.5초 딜레이로 자연스러운 느낌 주기
+        }
+
+        sendBtn.addEventListener("click", handleSend);
+        userInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") handleSend();
+        });
+    </script>
+</body>
+
+</html>

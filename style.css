@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+
+:root {
+    --primary-color: #ff6b6b;
+    /* Pastel Red */
+    --secondary-color: #4ecdc4;
+    /* Pastel Teal */
+    --accent-color: #ffe66d;
+    /* Pastel Yellow */
+    --text-color: #333;
+    --bg-color: #f7f9fc;
+    --font-main: 'Jua', sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    background-image: url('bg_pig.png');
+    /* New Pig Background */
+    background-size: 400px;
+    /* Adjust pattern size */
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Navigation */
+header {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+h1.logo {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 1.2rem;
+    padding: 10px 15px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: var(--secondary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    max-width: 1200px;
+    /* Wider for dashboard */
+    margin: 2rem auto;
+    padding: 0 20px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(120deg, var(--secondary-color), #556270);
+    border-radius: 30px;
+    padding: 3rem;
+    color: white;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 1s ease-in;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Dashboard Layout (Graph + Chat) */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+    text-align: left;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 2px solid transparent;
+}
+
+.dashboard-card h3 {
+    margin-top: 0;
+    color: var(--secondary-color);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* Graph Specifics */
+#mynetwork {
+    width: 100%;
+    height: 650px;
+    /* Increased size */
+    border: 1px solid #eee;
+    background-color: #fafafa;
+    border-radius: 10px;
+}
+
+/* Chatbot Specifics */
+.chat-window {
+    height: 350px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 20px;
+    font-family: var(--font-main);
+}
+
+.chat-input button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: var(--font-main);
+}
+
+.message {
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 80%;
+    font-size: 0.95rem;
+}
+
+.message.bot {
+    background: white;
+    border: 1px solid #ddd;
+    align-self: flex-start;
+}
+
+.message.user {
+    background: var(--secondary-color);
+    color: white;
+    align-self: flex-end;
+}
+
+/* Menu Grid (Bottom) */
+.menu-section-title {
+    font-size: 2rem;
+    color: #444;
+    margin-bottom: 2rem;
+    display: block;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 3px solid transparent;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+.menu-card h3 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #fff;
+    color: #888;
+    margin-top: auto;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Game Styles - Enlarged & Enhanced */
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    /* Slightly transparent white to show bg */
+    padding: 3rem;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    max-width: 1000px;
+    /* Increased from 800px */
+    width: 90%;
+    margin: 2rem auto;
+    border: 5px solid var(--secondary-color);
+    /* Cute border */
+}
+
+.quiz-question {
+    font-size: 2.2rem;
+    /* Increased from 1.5rem */
+    margin-bottom: 3rem;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.options button {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 20px;
+    /* Larger hit area */
+    font-size: 1.5rem;
+    /* Increased font */
+    border: 3px solid #ddd;
+    border-radius: 15px;
+    background: white;
+    cursor: pointer;
+    font-family: var(--font-main);
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 #eee;
+}
+
+.options button:hover {
+    background-color: #f9f9f9;
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #ddd;
+}
+
+.options button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
